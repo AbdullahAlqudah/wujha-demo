@@ -1,0 +1,1582 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>WUJHA | وجهة</title>
+    <style>
+        * {
+            box-sizing: border-box
+        }
+
+        :root {
+            --green: #154a39;
+            --gold: #b79555;
+            --cream: #faf7ef;
+            --ink: #27372e;
+            --line: #e5e1d7
+        }
+
+        body {
+            margin: 0;
+            background: var(--cream);
+            color: var(--ink);
+            font: 15px Arial, sans-serif
+        }
+
+        button,
+        input,
+        select {
+            font: inherit
+        }
+
+        button,
+        a,
+        select {
+            cursor: pointer
+        }
+
+        button {
+            border: 0;
+            background: none;
+            color: inherit
+        }
+
+        button:focus-visible,
+        input:focus-visible,
+        select:focus-visible {
+            outline: 2px solid var(--gold)
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none
+        }
+
+        .announcement {
+            background: var(--green);
+            color: #fff;
+            text-align: center;
+            padding: 10px;
+            font-size: 12px;
+            letter-spacing: .5px
+        }
+
+        header {
+            background: #fff;
+            padding: 17px 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--line);
+            gap: 24px
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer
+        }
+
+        .pin {
+            width: 36px;
+            height: 36px;
+            background: var(--green);
+            border-radius: 50% 50% 50% 5px;
+            transform: rotate(-45deg);
+            display: grid;
+            place-items: center;
+            box-shadow: 0 0 0 3px #e0d3b5
+        }
+
+        .pin span {
+            transform: rotate(45deg);
+            color: #d7ba75;
+            font-size: 21px
+        }
+
+        .brand {
+            font-family: Georgia, serif;
+            font-size: 24px;
+            letter-spacing: 3px;
+            color: var(--green);
+            font-weight: bold
+        }
+
+        .brand small {
+            font-size: 16px;
+            letter-spacing: 0;
+            display: block;
+            line-height: 1;
+            text-align: center
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            font-size: 13px;
+            font-weight: 600
+        }
+
+        nav button:hover {
+            color: var(--gold)
+        }
+
+        .actions {
+            display: flex;
+            align-items: center;
+            gap: 8px
+        }
+
+        .actions button {
+            font-size: 19px;
+            padding: 7px;
+            white-space: nowrap
+        }
+
+        select {
+            border: 1px solid var(--line);
+            background: white;
+            border-radius: 5px;
+            padding: 8px;
+            color: var(--green)
+        }
+
+        .count {
+            font-size: 11px;
+            background: var(--green);
+            color: #fff;
+            padding: 3px 6px;
+            border-radius: 12px
+        }
+
+        .hero {
+            min-height: 480px;
+            background: #eee8d9;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            overflow: hidden
+        }
+
+        .hero-copy {
+            padding: 70px 10%;
+            align-self: center
+        }
+
+        .eyebrow {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 2.6px;
+            color: #977739;
+            font-weight: bold
+        }
+
+        h1,
+        h2,
+        h3,
+        p {
+            margin-top: 0
+        }
+
+        h1 {
+            font: normal 60px/1.07 Georgia, serif;
+            color: var(--green);
+            margin: 18px 0
+        }
+
+        h2 {
+            font: normal 36px Georgia, serif;
+            color: var(--green);
+            margin: 10px 0 14px
+        }
+
+        h3 {
+            font: normal 25px Georgia, serif
+        }
+
+        .hero-copy p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #657064;
+            max-width: 420px
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--green);
+            color: white;
+            padding: 14px 25px;
+            border-radius: 4px;
+            font-weight: 600
+        }
+
+        .btn:hover {
+            background: #25634f
+        }
+
+        .btn.secondary {
+            background: white;
+            border: 1px solid var(--green);
+            color: var(--green)
+        }
+
+        .btn.gold {
+            background: var(--gold);
+            color: #fff
+        }
+
+        .hero-art {
+            position: relative;
+            overflow: hidden;
+            min-height: 420px;
+            background: radial-gradient(ellipse at 35% 30%, #f9f3e3 0%, #ddd0b2 70%);
+            isolation: isolate;
+            display: grid;
+            place-items: center
+        }
+
+        .hero-art:before {
+            content: "";
+            position: absolute;
+            width: 74%;
+            height: 75%;
+            bottom: -50%;
+            background: #bcb49e;
+            border-radius: 50%;
+            filter: blur(18px)
+        }
+
+        .scene {
+            position: relative;
+            width: 88%;
+            height: 82%;
+            max-width: 510px
+        }
+
+        .plinth {
+            position: absolute;
+            bottom: 8%;
+            left: 7%;
+            width: 87%;
+            height: 20%;
+            background: linear-gradient(180deg, #e9dcc4, #c1af8f);
+            border-radius: 50% 50% 12px 12px;
+            box-shadow: 0 16px 30px #74634430
+        }
+
+        .gift {
+            position: absolute;
+            width: 44%;
+            height: 47%;
+            left: 35%;
+            bottom: 21%;
+            background: repeating-linear-gradient(105deg, #1f5440, #215942 5px, #245b45 9px);
+            border-radius: 5px;
+            box-shadow: 15px 17px 25px #5c574b45;
+            transform: rotate(-7deg)
+        }
+
+        .gift:before {
+            content: "";
+            position: absolute;
+            inset: -7% -3% 77%;
+            background: linear-gradient(140deg, #386b50, #153b2c);
+            border-radius: 5px;
+            box-shadow: 0 5px 7px #132c2150
+        }
+
+        .gift:after {
+            content: "";
+            position: absolute;
+            width: 13%;
+            height: 107%;
+            top: -7%;
+            left: 44%;
+            background: linear-gradient(90deg, #ad8344, #e6c985, #b58a43)
+        }
+
+        .bow {
+            position: absolute;
+            z-index: 3;
+            width: 62px;
+            height: 30px;
+            top: -37px;
+            left: calc(50% - 31px);
+            transform: rotate(-10deg)
+        }
+
+        .bow:before,
+        .bow:after {
+            content: "";
+            position: absolute;
+            width: 39px;
+            height: 28px;
+            border: 8px solid #c5a267;
+            border-radius: 60% 50% 8% 50%;
+            transform: rotate(28deg)
+        }
+
+        .bow:after {
+            left: 28px;
+            transform: rotate(150deg)
+        }
+
+        .gift-label {
+            position: absolute;
+            top: 45%;
+            left: 16%;
+            width: 68%;
+            padding: 12px 0;
+            text-align: center;
+            background: #f7f0dc;
+            color: #31543f;
+            letter-spacing: 3px;
+            font: 19px Georgia;
+            z-index: 2
+        }
+
+        .smallbox {
+            position: absolute;
+            left: 4%;
+            bottom: 20%;
+            width: 31%;
+            height: 24%;
+            border-radius: 4px;
+            transform: rotate(12deg);
+            background: linear-gradient(120deg, #e4bfbb, #b98e88);
+            box-shadow: 10px 12px 18px #73615140
+        }
+
+        .smallbox:before {
+            content: "";
+            position: absolute;
+            inset: -9% -3% 78%;
+            background: #edcdc5;
+            border-radius: 3px
+        }
+
+        .smallbox:after {
+            content: "";
+            position: absolute;
+            left: 43%;
+            width: 14%;
+            height: 108%;
+            top: -8%;
+            background: linear-gradient(90deg, #b18b52, #e2cca0, #ad8959)
+        }
+
+        .bottle {
+            position: absolute;
+            bottom: 17%;
+            right: 2%;
+            width: 20%;
+            height: 30%;
+            background: linear-gradient(105deg, #b08030, #f0cf8b 45%, #c6974b 80%);
+            border: 2px solid #b89555;
+            border-radius: 12px 12px 7px 7px;
+            box-shadow: 8px 10px 17px #8b765340
+        }
+
+        .bottle:before {
+            content: "";
+            position: absolute;
+            top: -27%;
+            left: 29%;
+            width: 42%;
+            height: 30%;
+            background: repeating-linear-gradient(90deg, #746343, #b99a5d 4px, #a68a53 7px);
+            border-radius: 4px 4px 0 0
+        }
+
+        .bottle:after {
+            content: "WUJHA";
+            position: absolute;
+            top: 35%;
+            left: 8%;
+            width: 84%;
+            font: 11px Georgia, serif;
+            letter-spacing: 1px;
+            text-align: center;
+            background: #f5ebd2;
+            padding: 12px 0;
+            color: #65533a
+        }
+
+        .branch {
+            position: absolute;
+            width: 3px;
+            height: 180px;
+            background: #75866a;
+            transform: rotate(-32deg);
+            left: 13%;
+            top: -3%
+        }
+
+        .branch i {
+            position: absolute;
+            width: 22px;
+            height: 45px;
+            background: linear-gradient(135deg, #8b9b70, #425e42);
+            border-radius: 0 100% 0 100%;
+            transform: rotate(-40deg);
+            left: -20px
+        }
+
+        .branch i:nth-child(2) {
+            top: 30px;
+            left: 3px;
+            transform: rotate(64deg)
+        }
+
+        .branch i:nth-child(3) {
+            top: 66px
+        }
+
+        .branch i:nth-child(4) {
+            top: 100px;
+            left: 3px;
+            transform: rotate(64deg)
+        }
+
+        .branch i:nth-child(5) {
+            top: 130px
+        }
+
+        .b2 {
+            left: 85%;
+            top: 0;
+            transform: rotate(30deg) scale(.85)
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            padding: 22px 7%;
+            background: #fff;
+            border-bottom: 1px solid var(--line);
+            text-align: center;
+            gap: 10px
+        }
+
+        .features span {
+            color: var(--gold);
+            font-size: 22px;
+            vertical-align: middle;
+            margin-inline-end: 8px
+        }
+
+        .features strong {
+            font-weight: 500;
+            font-size: 13px
+        }
+
+        section {
+            padding: 55px 5%
+        }
+
+        .center {
+            text-align: center
+        }
+
+        .subtitle {
+            color: #7c8077;
+            line-height: 1.6
+        }
+
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-top: 28px
+        }
+
+        .cat {
+            position: relative;
+            background: #fff;
+            padding: 0;
+            overflow: hidden;
+            border-radius: 7px;
+            text-align: center;
+            border: 1px solid #e7e1d4
+        }
+
+        .cat:hover .art {
+            transform: scale(1.04)
+        }
+
+        .cat h3 {
+            font-size: 23px;
+            color: var(--green);
+            margin: 18px 5px 5px
+        }
+
+        .cat p {
+            font-size: 12px;
+            color: #87734f;
+            margin: 0 0 18px
+        }
+
+        .art {
+            position: relative;
+            aspect-ratio: 1.25;
+            overflow: hidden;
+            display: grid;
+            place-items: center;
+            isolation: isolate;
+            transition: .25s;
+            background: radial-gradient(ellipse at 35% 20%, #faf2df, #ded4bd)
+        }
+
+        .art:after {
+            content: "";
+            position: absolute;
+            width: 60%;
+            height: 15%;
+            background: #7d695a2a;
+            bottom: 14%;
+            border-radius: 50%;
+            filter: blur(9px);
+            z-index: -1
+        }
+
+        .art .object {
+            position: relative;
+            width: 54%;
+            height: 56%;
+            filter: drop-shadow(9px 13px 9px #75644a35)
+        }
+
+        .art.giftart .object {
+            border-radius: 5px;
+            background: linear-gradient(126deg, #48735a, #174635);
+            transform: rotate(-7deg)
+        }
+
+        .art.giftart .object:before {
+            content: "";
+            position: absolute;
+            left: -4%;
+            top: -7%;
+            width: 108%;
+            height: 23%;
+            border-radius: 4px;
+            background: #3a7056;
+            box-shadow: 0 5px 7px #173b2860
+        }
+
+        .art.giftart .object:after {
+            content: "";
+            position: absolute;
+            left: 43%;
+            width: 14%;
+            height: 107%;
+            top: -7%;
+            background: linear-gradient(90deg, #b18b48, #e3c88d, #b18c4a)
+        }
+
+        .art.giftart .object b {
+            position: absolute;
+            z-index: 2;
+            font: 12px Georgia;
+            letter-spacing: 2px;
+            background: #f5eedb;
+            padding: 8px;
+            width: 70%;
+            left: 15%;
+            top: 45%;
+            color: var(--green);
+            text-align: center
+        }
+
+        .art.rose {
+            background: radial-gradient(ellipse at 30% 10%, #f8eee9, #e9c7bf)
+        }
+
+        .art.rose .object {
+            background: linear-gradient(130deg, #dba49e, #b9817a)
+        }
+
+        .art.rose .object:before {
+            background: #e9b8ad
+        }
+
+        .art.mat {
+            background: radial-gradient(ellipse at 30% 10%, #eee8d7, #cdd3bc)
+        }
+
+        .art.mat .object {
+            height: 70%;
+            width: 48%;
+            border: 6px double #bb9d62;
+            outline: 7px solid #255840;
+            border-radius: 3px;
+            background: repeating-linear-gradient(90deg, #1b513d, #285a44 4px);
+            transform: rotate(-16deg)
+        }
+
+        .art.mat .object:before {
+            content: "";
+            position: absolute;
+            inset: 18% 16% 13%;
+            border: 4px double #d4b677;
+            border-radius: 48% 48% 1px 1px;
+            background: #2d674b
+        }
+
+        .art.mat .object:after {
+            content: "";
+            position: absolute;
+            left: -8px;
+            right: -8px;
+            bottom: -13px;
+            height: 10px;
+            background: repeating-linear-gradient(90deg, #c5b08a 0 2px, transparent 2px 4px)
+        }
+
+        .art.beads .object {
+            width: 48%;
+            height: 58%;
+            border: 13px dotted #b69355;
+            border-radius: 50%;
+            transform: rotate(35deg);
+            background: transparent
+        }
+
+        .art.beads .object:after {
+            content: "";
+            width: 10px;
+            height: 32px;
+            background: repeating-linear-gradient(90deg, #997333 0 2px, #d5bb89 2px 4px);
+            position: absolute;
+            bottom: -36px;
+            left: 44%;
+            border-radius: 0 0 6px 6px
+        }
+
+        .art.jar {
+            background: radial-gradient(ellipse at 25% 15%, #f3dfc6, #c1aa8d)
+        }
+
+        .art.jar .object {
+            height: 65%;
+            width: 32%;
+            border-radius: 22% 22% 12% 12%;
+            background: linear-gradient(90deg, #70482f, #c99860 45%, #8e653b);
+            border: 2px solid #a87748
+        }
+
+        .art.jar .object:before {
+            content: "";
+            position: absolute;
+            top: -10%;
+            left: -2%;
+            width: 104%;
+            height: 17%;
+            border-radius: 4px;
+            background: repeating-linear-gradient(90deg, #866e49, #c3a772 4px, #9a8353 7px)
+        }
+
+        .art.jar .object b {
+            position: absolute;
+            top: 30%;
+            left: -2%;
+            width: 104%;
+            padding: 15% 3%;
+            background: #f0e4c9;
+            color: #67533a;
+            text-align: center;
+            font: 12px Georgia
+        }
+
+        .art.tea .object {
+            width: 38%;
+            height: 71%;
+            background: linear-gradient(90deg, #746f43, #aca66e 45%, #736c3f);
+            border-radius: 6px 6px 10px 10px;
+            transform: rotate(6deg)
+        }
+
+        .art.tea .object:before {
+            content: "";
+            position: absolute;
+            height: 12%;
+            width: 102%;
+            left: -1%;
+            top: -4%;
+            border-radius: 3px;
+            background: #bcab72
+        }
+
+        .art.tea .object b {
+            position: absolute;
+            top: 23%;
+            width: 84%;
+            left: 8%;
+            background: #f2e9ce;
+            color: #6c6b3e;
+            padding: 24% 3%;
+            text-align: center;
+            font: 12px Georgia
+        }
+
+        .art.lantern {
+            background: radial-gradient(ellipse at 20% 10%, #f8e6ba, #d5bf93)
+        }
+
+        .art.lantern .object {
+            height: 60%;
+            width: 31%;
+            background: repeating-linear-gradient(90deg, #af8542 0 5px, #ffe4a5 5px 20px);
+            border: 5px solid #b58f51;
+            border-radius: 10% 10% 17% 17%;
+            box-shadow: inset 0 0 18px #fbd06d
+        }
+
+        .art.lantern .object:before {
+            content: "";
+            position: absolute;
+            left: -8%;
+            width: 116%;
+            height: 35%;
+            top: -31%;
+            background: linear-gradient(110deg, #ab8243, #d8b779, #a47c3d);
+            clip-path: polygon(50% 0, 100% 100%, 0 100%)
+        }
+
+        .art.candle .object {
+            height: 59%;
+            width: 38%;
+            background: linear-gradient(95deg, #cfb5a5, #f6e3d2 45%, #c7a99b);
+            border-radius: 10px 10px 6px 6px
+        }
+
+        .art.candle .object:before {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            height: 15%;
+            top: -5%;
+            border-radius: 50%;
+            background: #fff3dc;
+            box-shadow: 0 1px 2px #d8b99e
+        }
+
+        .art.candle .object b {
+            position: absolute;
+            top: 35%;
+            left: 10%;
+            width: 80%;
+            padding: 9px 4px;
+            text-align: center;
+            background: #fff6e7;
+            color: #987b63;
+            font: 12px Georgia
+        }
+
+        .shop {
+            background: #fff
+        }
+
+        .sectionhead {
+            display: flex;
+            align-items: end;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 22px
+        }
+
+        .toolbar {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px
+        }
+
+        .tabs {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap
+        }
+
+        .tab {
+            padding: 9px 15px;
+            background: var(--cream);
+            border-radius: 20px;
+            color: #596b60;
+            font-size: 13px
+        }
+
+        .tab.active {
+            background: var(--green);
+            color: white
+        }
+
+        .search {
+            background: #fff;
+            border: 1px solid var(--line);
+            padding: 11px;
+            width: 220px;
+            border-radius: 5px
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px
+        }
+
+        .product {
+            min-width: 0;
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            overflow: hidden;
+            background: #fff
+        }
+
+        .product .pic {
+            position: relative;
+            cursor: pointer
+        }
+
+        .product .art {
+            aspect-ratio: 1.05
+        }
+
+        .heart {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: white;
+            border-radius: 50%;
+            width: 34px;
+            height: 34px;
+            font-size: 22px;
+            color: #52634e
+        }
+
+        .heart.saved {
+            color: #c15e6c
+        }
+
+        .product-body {
+            padding: 17px
+        }
+
+        .product-body .category {
+            color: #9d8050;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px
+        }
+
+        .product-body h3 {
+            font: 600 17px Arial, sans-serif;
+            margin: 9px 0 12px;
+            cursor: pointer
+        }
+
+        .price {
+            font-weight: bold;
+            font-size: 18px;
+            color: var(--green)
+        }
+
+        .old {
+            font-size: 12px;
+            text-decoration: line-through;
+            color: #aaa;
+            margin-inline-start: 6px
+        }
+
+        .product-body .btn {
+            width: 100%;
+            margin-top: 15px;
+            padding: 11px;
+            font-size: 12px
+        }
+
+        .story {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: #e8e8dc;
+            padding: 0
+        }
+
+        .story-copy {
+            padding: 50px 10%;
+            align-self: center
+        }
+
+        .story-copy p {
+            line-height: 1.8;
+            color: #617060
+        }
+
+        .story-display {
+            min-height: 280px;
+            background: var(--green);
+            display: grid;
+            place-items: center;
+            color: #e2c98f;
+            text-align: center;
+            padding: 40px
+        }
+
+        .story-display .big {
+            font: 50px Georgia;
+            letter-spacing: 7px
+        }
+
+        .story-display small {
+            display: block;
+            color: #fff;
+            letter-spacing: 2px;
+            margin-top: 12px
+        }
+
+        footer {
+            background: #103b2c;
+            color: #f6f3e7;
+            padding: 40px 5%;
+            display: flex;
+            justify-content: space-between;
+            gap: 30px;
+            flex-wrap: wrap
+        }
+
+        footer p {
+            color: #bdc9be;
+            max-width: 280px;
+            line-height: 1.6;
+            font-size: 13px
+        }
+
+        footer button,
+        footer a {
+            font-size: 13px;
+            color: #eee;
+            display: block;
+            padding: 6px 0
+        }
+
+        footer strong {
+            color: #dec387
+        }
+
+        footer .brand {
+            color: #dfcb91
+        }
+
+        .overlay {
+            position: fixed;
+            inset: 0;
+            background: #122d2380;
+            z-index: 50;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 15px
+        }
+
+        .overlay.open {
+            display: flex
+        }
+
+        .panel {
+            background: white;
+            border-radius: 10px;
+            width: 580px;
+            max-width: 100%;
+            max-height: 93vh;
+            overflow: auto;
+            padding: 25px
+        }
+
+        .panel-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--line);
+            padding-bottom: 15px
+        }
+
+        .panel-head h2 {
+            font-size: 28px;
+            margin: 0
+        }
+
+        .close {
+            font-size: 28px;
+            padding: 4px 8px
+        }
+
+        .cartrow {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            padding: 13px 0;
+            border-bottom: 1px solid var(--line)
+        }
+
+        .cartrow .art {
+            width: 75px;
+            min-width: 75px;
+            border-radius: 4px
+        }
+
+        .cartrow .qty {
+            display: flex;
+            gap: 8px;
+            align-items: center
+        }
+
+        .qty button {
+            border: 1px solid var(--line);
+            width: 28px;
+            height: 28px;
+            border-radius: 4px
+        }
+
+        .cartrow .info {
+            flex: 1
+        }
+
+        .cartrow .info b {
+            font-size: 14px
+        }
+
+        .cartrow .info p {
+            margin: 6px 0 0;
+            font-size: 13px;
+            color: var(--green)
+        }
+
+        .summary {
+            background: var(--cream);
+            padding: 18px;
+            margin-top: 20px;
+            border-radius: 6px
+        }
+
+        .summary div {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 7px 0
+        }
+
+        .summary .total {
+            font-size: 19px;
+            font-weight: bold;
+            border-top: 1px solid var(--line)
+        }
+
+        .summary small {
+            display: block;
+            color: #6b7b67;
+            margin-bottom: 10px
+        }
+
+        .full {
+            width: 100%;
+            margin-top: 14px
+        }
+
+        .field {
+            display: block;
+            font-size: 13px;
+            margin: 14px 0;
+            color: #536257
+        }
+
+        .field input,
+        .field select {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--line);
+            border-radius: 5px;
+            background: white;
+            margin-top: 7px
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--green);
+            color: white;
+            border-radius: 6px;
+            padding: 13px 22px;
+            z-index: 100;
+            display: none;
+            text-align: center;
+            min-width: 200px;
+            box-shadow: 0 5px 18px #0002
+        }
+
+        .admin {
+            display: none;
+            padding: 35px 5%
+        }
+
+        .admin.show {
+            display: block
+        }
+
+        .store.hide {
+            display: none
+        }
+
+        .admin-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap
+        }
+
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin: 25px 0
+        }
+
+        .metric {
+            border: 1px solid var(--line);
+            border-radius: 7px;
+            background: #fff;
+            padding: 20px
+        }
+
+        .metric span {
+            font-size: 13px;
+            color: #7b8279
+        }
+
+        .metric strong {
+            display: block;
+            font-size: 30px;
+            color: var(--green);
+            margin-top: 10px
+        }
+
+        .tablewrap {
+            overflow: auto;
+            border: 1px solid var(--line);
+            background: #fff;
+            border-radius: 7px
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 520px;
+            font-size: 13px
+        }
+
+        th,
+        td {
+            padding: 13px;
+            text-align: start;
+            border-bottom: 1px solid var(--line)
+        }
+
+        th {
+            background: #f1f3ed;
+            color: #53705f
+        }
+
+        td button {
+            color: var(--green);
+            text-decoration: underline
+        }
+
+        .check {
+            display: block;
+            margin: 10px 0;
+            padding: 12px;
+            background: var(--cream);
+            border: 1px solid var(--line);
+            border-radius: 5px
+        }
+
+        .demo-note {
+            font-size: 12px;
+            color: #8b7958;
+            background: #faf4e5;
+            padding: 11px;
+            border-radius: 4px;
+            line-height: 1.6
+        }
+
+        @media(max-width:900px) {
+            nav {
+                gap: 10px
+            }
+
+            .brand {
+                font-size: 20px
+            }
+
+            header {
+                gap: 10px
+            }
+
+            .hero-copy {
+                padding: 50px 8%
+            }
+
+            h1 {
+                font-size: 48px
+            }
+
+            .products {
+                grid-template-columns: repeat(3, 1fr)
+            }
+        }
+
+        @media(max-width:650px) {
+            header {
+                flex-wrap: wrap;
+                padding: 12px 4%
+            }
+
+            nav {
+                order: 3;
+                width: 100%;
+                justify-content: space-around;
+                overflow: auto;
+                gap: 5px
+            }
+
+            nav button {
+                font-size: 12px;
+                white-space: nowrap
+            }
+
+            .hero {
+                grid-template-columns: 1fr
+            }
+
+            .hero-copy {
+                padding: 45px 6% 35px
+            }
+
+            h1 {
+                font-size: 45px
+            }
+
+            .hero-art {
+                min-height: 290px
+            }
+
+            .scene {
+                height: 85%;
+                width: 78%
+            }
+
+            .branch {
+                height: 130px;
+                transform: rotate(-25deg) scale(.7);
+                transform-origin: top
+            }
+
+            section {
+                padding: 36px 4%
+            }
+
+            .categories,
+            .products {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px
+            }
+
+            .features {
+                padding: 15px 3%
+            }
+
+            .features span {
+                display: block;
+                font-size: 19px;
+                margin: 0 0 5px
+            }
+
+            .features strong {
+                font-size: 11px
+            }
+
+            .sectionhead {
+                align-items: start
+            }
+
+            .sectionhead h2 {
+                font-size: 29px
+            }
+
+            .toolbar .search {
+                width: 100%
+            }
+
+            .product-body {
+                padding: 12px
+            }
+
+            .product-body h3 {
+                font-size: 14px
+            }
+
+            .story {
+                grid-template-columns: 1fr
+            }
+
+            .story-copy {
+                padding: 30px 6%
+            }
+
+            .story-display {
+                min-height: 170px
+            }
+
+            .metrics {
+                gap: 8px
+            }
+
+            .metric {
+                padding: 11px
+            }
+
+            .metric strong {
+                font-size: 24px
+            }
+
+            .metric span {
+                font-size: 11px
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="announcement" id="announcement"></div>
+    <header>
+        <div class="logo" onclick="home()">
+            <div class="pin"><span>♥</span></div>
+            <div class="brand">WUJHA<small>وجهة</small></div>
+        </div>
+        <nav id="nav"></nav>
+        <div class="actions">
+            <select id="language" aria-label="Language" onchange="languageChange(this.value)">
+                <option value="en">EN</option>
+                <option value="ar">العربية</option>
+                <option value="ka">ქართული</option>
+            </select>
+            <button onclick="showWishlist()" aria-label="Wishlist">♡ <span class="count"
+                    id="wishCount">0</span></button>
+            <button onclick="openCart()" aria-label="Shopping bag">♧ <span class="count"
+                    id="cartCount">0</span></button>
+        </div>
+    </header>
+    <main id="store" class="store">
+        <div class="hero">
+            <div class="hero-copy">
+                <div class="eyebrow" id="heroEye"></div>
+                <h1 id="heroTitle"></h1>
+                <p id="heroText"></p>
+                <button class="btn" id="heroBtn" onclick="filter('All')"></button>
+            </div>
+            <div class="hero-art">
+                <div class="scene">
+                    <div class="branch"><i></i><i></i><i></i><i></i><i></i></div>
+                    <div class="branch b2"><i></i><i></i><i></i><i></i><i></i></div>
+                    <div class="plinth"></div>
+                    <div class="smallbox"></div>
+                    <div class="gift">
+                        <div class="bow"></div>
+                        <div class="gift-label">WUJHA</div>
+                    </div>
+                    <div class="bottle"></div>
+                </div>
+            </div>
+        </div>
+        <div class="features" id="features"></div>
+        <section class="center">
+            <div class="eyebrow" id="discover"></div>
+            <h2 id="collectionsTitle"></h2>
+            <p class="subtitle" id="collectionsText"></p>
+            <div class="categories" id="categories"></div>
+        </section>
+        <section class="shop" id="shop">
+            <div class="sectionhead">
+                <div>
+                    <div class="eyebrow" id="curated"></div>
+                    <h2 id="shopTitle"></h2>
+                </div>
+                <select id="sort" onchange="renderProducts()">
+                    <option value="default">Featured</option>
+                    <option value="low">Price: Low to high</option>
+                    <option value="high">Price: High to low</option>
+                </select>
+            </div>
+            <div class="toolbar">
+                <div class="tabs" id="tabs"></div>
+                <input class="search" id="search" oninput="renderProducts()" aria-label="Search products">
+            </div>
+            <div class="products" id="products"></div>
+        </section>
+        <section class="story">
+            <div class="story-display">
+                <div>
+                    <div class="big">WUJHA</div>
+                    <div style="font-size:34px">وجهة</div><small>BRINGING WHAT YOU LOVE CLOSER</small>
+                </div>
+            </div>
+            <div class="story-copy">
+                <div class="eyebrow" id="storyEye"></div>
+                <h2 id="storyTitle"></h2>
+                <p id="storyText"></p><button class="btn secondary"
+                    onclick="window.open('https://www.instagram.com/wujha.store112/','_blank')" id="instagram"></button>
+            </div>
+        </section>
+    </main>
+    <main class="admin" id="admin">
+        <div class="admin-top">
+            <div>
+                <div class="eyebrow">WUJHA MANAGEMENT</div>
+                <h2>Admin Dashboard</h2>
+            </div>
+            <button class="btn secondary" onclick="home()">View Store</button>
+        </div>
+        <div class="demo-note">Demo administration — changes and orders are stored in this browser only.</div>
+        <div class="metrics" id="metrics"></div>
+        <div class="tabs" style="margin-bottom:20px">
+            <button class="tab active" id="productsTab" onclick="adminTab('products')">Products</button>
+            <button class="tab" id="ordersTab" onclick="adminTab('orders')">Orders</button>
+            <button class="btn" onclick="addProduct()">+ Add Product</button>
+        </div>
+        <div class="tablewrap" id="adminTable"></div>
+    </main>
+    <footer>
+        <div>
+            <div class="brand">WUJHA | وجهة</div>
+            <p>Bringing What You Love Closer</p>
+            <p id="footerText"></p>
+        </div>
+        <div><strong id="explore"></strong>
+            <div id="footerLinks"></div>
+        </div>
+        <div><strong id="contact"></strong><a href="https://www.instagram.com/wujha.store112/"
+                target="_blank">@wujha.store112</a>
+            <p>Georgia · GEL</p><button onclick="openAdmin()" style="color:#dec387">Admin Demo</button>
+        </div>
+    </footer>
+    <div class="overlay" id="overlay" onclick="if(event.target===this)closeModal()">
+        <div class="panel">
+            <div class="panel-head">
+                <h2 id="modalTitle"></h2><button class="close" onclick="closeModal()" aria-label="Close">×</button>
+            </div>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+    <div class="toast" id="toast" role="status"></div>
+    <script>
+        const translations = {
+            en: {shipping: 'Complimentary delivery on orders over 150 GEL', home: 'Home', all: 'All products', Gifts: 'Gifts', Islamic: 'Islamic', Market: 'Market', Seasonal: 'Seasonal', heroEye: 'Thoughtfully curated • Georgia', heroTitle: 'Beautiful gifts.<br>Meaningful moments.', heroText: 'Discover elegant gifts, Islamic essentials and handpicked treasures, selected with care for every special occasion.', shopNow: 'Explore collection', delivery: 'Delivery across Georgia', secure: 'Secure checkout', care: 'Packed with care', discover: 'Explore WUJHA', collections: 'Find your perfect gift', collectionText: 'Every occasion deserves something special.', curated: 'Handpicked for you', favorites: 'Our collection', search: 'Search products…', add: 'Add to bag', cart: 'Shopping bag', empty: 'Your bag is empty.', wishlist: 'Your wishlist', subtotal: 'Subtotal', shippingFee: 'Delivery', total: 'Total', checkout: 'Proceed to checkout', free: 'Free', storyEye: 'Our story', storyTitle: 'Closer to what you love.', storyText: 'At WUJHA, we bring thoughtful gifts and meaningful products together in one destination. Each detail is chosen with care, making gifting easier and more memorable.', instagram: 'Follow us on Instagram', footer: 'Thoughtful gifts and beautiful finds, delivered across Georgia.', explore: 'Explore', contact: 'Contact', added: 'Added to your bag', details: 'Product details', name: 'Full name', phone: 'Phone number', city: 'City', address: 'Delivery address', payment: 'Payment method', card: 'Card payment (demo)', cash: 'Cash on delivery', confirm: 'Place demo order', success: 'Thank you for your order!', successText: 'Your demonstration order has been created successfully.', continue: 'Continue shopping', testNote: 'Demo only. No payment will be collected. Use sample details.', remove: 'Remove', stock: 'In stock', out: 'Out of stock', featured: 'Featured', low: 'Price: Low to high', high: 'Price: High to low', noResults: 'No products found.', threshold: 'Free shipping on orders above 150 GEL.', desc: 'A carefully selected product, perfect for special moments and thoughtful gifting.'},
+            ar: {shipping: 'توصيل مجاني للطلبات فوق 150 لاري', home: 'الرئيسية', all: 'كل المنتجات', Gifts: 'الهدايا', Islamic: 'الإسلامية', Market: 'المستوردات', Seasonal: 'المواسم', heroEye: 'اختيارات بعناية في جورجيا', heroTitle: 'هدايا جميلة.<br>لحظات لا تُنسى.', heroText: 'اكتشف هدايا راقية ومنتجات إسلامية ومقتنيات مميزة اخترناها بعناية لكل مناسباتك.', shopNow: 'تسوق المجموعة', delivery: 'توصيل في جورجيا', secure: 'دفع آمن', care: 'تغليف بعناية', discover: 'اكتشف وجهة', collections: 'اعثر على هديتك المثالية', collectionText: 'كل مناسبة تستحق شيئاً مميزاً.', curated: 'اخترناها لك بعناية', favorites: 'مجموعتنا المميزة', search: 'ابحث عن منتج…', add: 'أضف للسلة', cart: 'سلة المشتريات', empty: 'سلة مشترياتك فارغة.', wishlist: 'المفضلة', subtotal: 'المجموع الفرعي', shippingFee: 'التوصيل', total: 'الإجمالي', checkout: 'إتمام الطلب', free: 'مجاني', storyEye: 'قصتنا', storyTitle: 'أقرب لما تحب.', storyText: 'في وجهة نجمع الهدايا الراقية والمنتجات المميزة في مكان واحد. نهتم بكل تفصيل لتصبح تجربة الإهداء أسهل وأجمل.', instagram: 'تابعنا على إنستغرام', footer: 'هدايا مميزة واختيارات جميلة تصلك في جورجيا.', explore: 'تصفح', contact: 'تواصل معنا', added: 'تمت الإضافة للسلة', details: 'تفاصيل المنتج', name: 'الاسم الكامل', phone: 'رقم الهاتف', city: 'المدينة', address: 'عنوان التوصيل', payment: 'طريقة الدفع', card: 'الدفع بالبطاقة (تجريبي)', cash: 'الدفع عند الاستلام', confirm: 'تأكيد الطلب التجريبي', success: 'شكراً لطلبك!', successText: 'تم إنشاء طلبك التجريبي بنجاح.', continue: 'متابعة التسوق', testNote: 'نسخة تجريبية فقط. لن يتم خصم أي مبلغ. استخدم معلومات وهمية.', remove: 'حذف', stock: 'متوفر', out: 'غير متوفر', featured: 'المميزة', low: 'السعر: الأقل أولاً', high: 'السعر: الأعلى أولاً', noResults: 'لا توجد منتجات.', threshold: 'الشحن مجاني للطلبات فوق 150 لاري.', desc: 'منتج مميز تم اختياره بعناية ليضفي لمسة جميلة على مناسباتك.'},
+            ka: {shipping: 'უფასო მიწოდება 150 ლარზე მეტი შეკვეთისთვის', home: 'მთავარი', all: 'ყველა პროდუქტი', Gifts: 'საჩუქრები', Islamic: 'ისლამური', Market: 'მარკეტი', Seasonal: 'სეზონური', heroEye: 'შერჩეული სიყვარულით საქართველოში', heroTitle: 'ლამაზი საჩუქრები.<br>დასამახსოვრებელი წუთები.', heroText: 'აღმოაჩინეთ გამორჩეული საჩუქრები და საგულდაგულოდ შერჩეული პროდუქტები.', shopNow: 'კოლექციის ნახვა', delivery: 'მიწოდება საქართველოში', secure: 'უსაფრთხო გადახდა', care: 'შეფუთვა სიყვარულით', discover: 'აღმოაჩინეთ WUJHA', collections: 'იპოვეთ იდეალური საჩუქარი', collectionText: 'ყოველი განსაკუთრებული შემთხვევისთვის.', curated: 'შერჩეული თქვენთვის', favorites: 'ჩვენი კოლექცია', search: 'პროდუქტის ძიება…', add: 'კალათაში დამატება', cart: 'კალათა', empty: 'კალათა ცარიელია.', wishlist: 'რჩეულები', subtotal: 'ქვეჯამი', shippingFee: 'მიწოდება', total: 'ჯამი', checkout: 'შეკვეთის გაფორმება', free: 'უფასო', storyEye: 'ჩვენი ისტორია', storyTitle: 'უფრო ახლოს საყვარელ ნივთებთან.', storyText: 'WUJHA აერთიანებს საჩუქრებსა და განსაკუთრებულ პროდუქტებს ერთ სივრცეში.', instagram: 'Instagram-ზე ნახვა', footer: 'გამორჩეული საჩუქრები საქართველოში.', explore: 'კოლექციები', contact: 'კონტაქტი', added: 'დამატებულია კალათაში', details: 'პროდუქტის დეტალები', name: 'სახელი და გვარი', phone: 'ტელეფონი', city: 'ქალაქი', address: 'მისამართი', payment: 'გადახდის მეთოდი', card: 'ბარათით (ტესტი)', cash: 'მიღებისას გადახდა', confirm: 'ტესტური შეკვეთა', success: 'გმადლობთ შეკვეთისთვის!', successText: 'ტესტური შეკვეთა შექმნილია.', continue: 'შოპინგის გაგრძელება', testNote: 'ტესტური ვერსია. თანხა არ ჩამოიჭრება.', remove: 'წაშლა', stock: 'მარაგშია', out: 'არ არის მარაგში', featured: 'რჩეული', low: 'ფასი ზრდადობით', high: 'ფასი კლებადობით', noResults: 'პროდუქტი ვერ მოიძებნა.', threshold: 'უფასო მიწოდება 150 ლარზე მეტი შეკვეთისთვის.', desc: 'საგულდაგულოდ შერჩეული პროდუქტი განსაკუთრებული შემთხვევებისთვის.'}
+        };
+        const defaultProducts = [
+            {id: 1, c: 'Gifts', n: ['Signature Gift Box', 'بوكس الهدايا الفاخر', 'სასაჩუქრე ყუთი'], p: 89, old: 105, s: 12, a: 'giftart', label: 'WUJHA'},
+            {id: 2, c: 'Gifts', n: ['Rose & Love Box', 'بوكس الورد والحب', 'ვარდების სასაჩუქრე ყუთი'], p: 69, s: 8, a: 'giftart rose', label: 'WITH LOVE'},
+            {id: 3, c: 'Islamic', n: ['Velvet Prayer Mat', 'سجادة صلاة مخملية', 'ხავერდის სალოცავი ხალიჩა'], p: 55, s: 20, a: 'mat'},
+            {id: 4, c: 'Islamic', n: ['Amber Prayer Beads', 'سبحة عنبر فاخرة', 'ქარვის მძივები'], p: 35, s: 14, a: 'beads'},
+            {id: 5, c: 'Market', n: ['Premium Date Collection', 'تمور فاخرة', 'პრემიუმ ფინიკი'], p: 42, s: 18, a: 'jar', label: 'PREMIUM DATES'},
+            {id: 6, c: 'Market', n: ['Luxury Tea Collection', 'مجموعة الشاي الفاخرة', 'ჩაის კოლექცია'], p: 39, s: 25, a: 'tea', label: 'FINE TEA'},
+            {id: 7, c: 'Seasonal', n: ['Golden Lantern', 'فانوس ذهبي', 'ოქროს ფარანი'], p: 49, s: 10, a: 'lantern'},
+            {id: 8, c: 'Seasonal', n: ['Vanilla Scented Candle', 'شمعة فانيلا معطرة', 'ვანილის სანთელი'], p: 29, s: 16, a: 'candle', label: 'VANILLA'}
+        ];
+        const cats = [
+            {c: 'Gifts', a: 'giftart rose', label: 'WITH LOVE'},
+            {c: 'Islamic', a: 'mat'},
+            {c: 'Market', a: 'jar', label: 'PREMIUM'},
+            {c: 'Seasonal', a: 'lantern'}
+        ];
+        let lang = 'en', category = 'All', adminMode = 'products';
+        function load(k, d) {try {return JSON.parse(localStorage.getItem('wujha-demo-' + k)) ?? d} catch {return d} }
+        function save(k, v) {try {localStorage.setItem('wujha-demo-' + k, JSON.stringify(v))} catch { } }
+        let products = load('products', defaultProducts), cart = load('cart', {}), wishes = load('wishes', []), orders = load('orders', []);
+        const t = k => translations[lang][k] || k;
+        const langIndex = () => ['en', 'ar', 'ka'].indexOf(lang);
+        const name = p => p.n[langIndex()] || p.n[0];
+        const money = x => Number(x).toFixed(2) + ' GEL';
+        const el = id => document.getElementById(id);
+        const esc = x => String(x).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+        function art(p) {return `<div class="art ${p.a}"><div class="object">${p.label ? `<b>${esc(p.label)}</b>` : ''}</div></div>`}
+        function languageChange(l) {lang = l; document.documentElement.lang = l; document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr'; render(); closeModal()}
+        function render() {
+            const ids = {announcement: 'shipping', heroEye: 'heroEye', heroTitle: 'heroTitle', heroText: 'heroText', heroBtn: 'shopNow', discover: 'discover', collectionsTitle: 'collections', collectionsText: 'collectionText', curated: 'curated', shopTitle: 'favorites', storyEye: 'storyEye', storyTitle: 'storyTitle', storyText: 'storyText', instagram: 'instagram', footerText: 'footer', explore: 'explore', contact: 'contact'};
+            Object.entries(ids).forEach(([id, key]) => el(id).innerHTML = t(key));
+            el('nav').innerHTML = `<button onclick="home()">${t('home')}</button>` + cats.map(c => `<button onclick="filter('${c.c}')">${t(c.c)}</button>`).join('');
+            el('features').innerHTML = [['◇', 'delivery'], ['✓', 'secure'], ['♡', 'care']].map(([i, k]) => `<div><span>${i}</span><strong>${t(k)}</strong></div>`).join('');
+            el('categories').innerHTML = cats.map(c => `<button class="cat" onclick="filter('${c.c}')">${art(c)}<h3>${t(c.c)}</h3><p>${t('shopNow')}</p></button>`).join('');
+            el('footerLinks').innerHTML = cats.map(c => `<button onclick="filter('${c.c}')">${t(c.c)}</button>`).join('');
+            el('search').placeholder = t('search');
+            Array.from(el('sort').options).forEach((o, i) => o.textContent = t(['featured', 'low', 'high'][i]));
+            renderProducts(); updateCounts();
+        }
+        function filter(c) {category = c; el('store').classList.remove('hide'); el('admin').classList.remove('show'); el('search').value = ''; renderProducts(); el('shop').scrollIntoView({behavior: 'smooth'})}
+        function home() {category = 'All'; el('store').classList.remove('hide'); el('admin').classList.remove('show'); renderProducts(); window.scrollTo({top: 0, behavior: 'smooth'})}
+        function renderProducts() {
+            el('tabs').innerHTML = ['All', ...cats.map(c => c.c)].map(c => `<button class="tab ${c === category ? 'active' : ''}" onclick="filter('${c}')">${t(c === 'All' ? 'all' : c)}</button>`).join('');
+            let q = el('search').value.toLowerCase().trim();
+            let list = products.filter(p => (category === 'All' || p.c === category) && (!q || p.n.join(' ').toLowerCase().includes(q)));
+            let s = el('sort').value;
+            if (s === 'low') list.sort((a, b) => a.p - b.p); if (s === 'high') list.sort((a, b) => b.p - a.p);
+            el('products').innerHTML = list.length ? list.map(card).join('') : `<p>${t('noResults')}</p>`;
+        }
+        function card(p) {return `<article class="product"><div class="pic" onclick="detail(${p.id})">${art(p)}<button class="heart ${wishes.includes(p.id) ? 'saved' : ''}" aria-label="Add to wishlist" onclick="event.stopPropagation();toggleWish(${p.id})">${wishes.includes(p.id) ? '♥' : '♡'}</button></div><div class="product-body"><div class="category">${t(p.c)}</div><h3 onclick="detail(${p.id})">${esc(name(p))}</h3><div class="price">${money(p.p)} ${p.old ? `<span class="old">${money(p.old)}</span>` : ''}</div><button class="btn" onclick="addCart(${p.id})" ${!p.s ? 'disabled style="opacity:.5"' : ''}>${t(p.s ? 'add' : 'out')}</button></div></article>`}
+        function updateCounts() {el('cartCount').textContent = Object.values(cart).reduce((a, b) => a + b, 0); el('wishCount').textContent = wishes.length; save('cart', cart); save('wishes', wishes)}
+        let toastTimer; function toast(s) {el('toast').textContent = s; el('toast').style.display = 'block'; clearTimeout(toastTimer); toastTimer = setTimeout(() => el('toast').style.display = 'none', 2200)}
+        function toggleWish(id) {wishes = wishes.includes(id) ? wishes.filter(x => x !== id) : [...wishes, id]; updateCounts(); renderProducts()}
+        function addCart(id) {let p = products.find(x => x.id === id); if (!p || p.s <= (cart[id] || 0)) {toast(t('out')); return } cart[id] = (cart[id] || 0) + 1; updateCounts(); toast(t('added'))}
+        function modal(title, body) {el('modalTitle').textContent = title; el('modalBody').innerHTML = body; el('overlay').classList.add('open')}
+        function closeModal() {el('overlay').classList.remove('open')}
+        document.addEventListener('keydown', e => {if (e.key === 'Escape') closeModal()});
+        function detail(id) {let p = products.find(x => x.id === id); modal(t('details'), `<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">${art(p)}<div><div class="eyebrow">${t(p.c)}</div><h3 style="margin:12px 0">${esc(name(p))}</h3><div class="price">${money(p.p)}</div><p style="margin:15px 0;line-height:1.6">${t('desc')}</p><small>${t(p.s ? 'stock' : 'out')} · ${p.s}</small><button class="btn full" onclick="addCart(${id})">${t('add')}</button></div></div>`)}
+        function showWishlist() {let a = products.filter(p => wishes.includes(p.id)); modal(t('wishlist'), a.length ? a.map(p => `<div class="cartrow">${art(p)}<div class="info"><b>${esc(name(p))}</b><p>${money(p.p)}</p></div><button class="btn" onclick="addCart(${p.id})">${t('add')}</button><button onclick="toggleWish(${p.id});showWishlist()">×</button></div>`).join('') : `<p>${t('empty')}</p>`)}
+        function cartItems() {return Object.entries(cart).map(([id, q]) => ({p: products.find(p => p.id == id), q})).filter(x => x.p && x.q > 0)}
+        function totals() {let sub = cartItems().reduce((a, {p, q}) => a + Math.round(p.p * 100) * q, 0) / 100; let shipping = sub > 150 || !sub ? 0 : 8; return {sub, shipping, total: sub + shipping}}
+        function summary() {let v = totals(); return `<div class="summary"><small>${t('threshold')}</small><div><span>${t('subtotal')}</span><b>${money(v.sub)}</b></div><div><span>${t('shippingFee')}</span><b>${v.shipping ? money(v.shipping) : t('free')}</b></div><div class="total"><span>${t('total')}</span><span>${money(v.total)}</span></div></div>`}
+        function openCart() {let rows = cartItems(); modal(t('cart'), rows.length ? rows.map(({p, q}) => `<div class="cartrow">${art(p)}<div class="info"><b>${esc(name(p))}</b><p>${money(p.p)}</p></div><div class="qty"><button onclick="changeQty(${p.id},-1)">−</button><span>${q}</span><button onclick="changeQty(${p.id},1)">+</button></div><button aria-label="Remove" onclick="delete cart[${p.id}];updateCounts();openCart()">×</button></div>`).join('') + summary() + `<button class="btn full" onclick="checkout()">${t('checkout')}</button>` : `<p>${t('empty')}</p><button class="btn full" onclick="closeModal();filter('All')">${t('continue')}</button>`)}
+        function changeQty(id, delta) {let p = products.find(p => p.id === id); let next = (cart[id] || 0) + delta; if (next > p.s) {toast(t('out')); return } if (next <= 0) delete cart[id]; else cart[id] = next; updateCounts(); openCart()}
+        function checkout() {if (!cartItems().length) return; modal(t('checkout'), `<div class="demo-note">${t('testNote')}</div><form onsubmit="placeOrder(event)"><label class="field">${t('name')}<input id="customerName" required placeholder="Demo Customer"></label><label class="field">${t('phone')}<input type="tel" required placeholder="+995 555 000 000"></label><label class="field">${t('city')}<select><option>Tbilisi</option><option>Batumi</option><option>Kutaisi</option></select></label><label class="field">${t('address')}<input required placeholder="Example Street, 12"></label><label class="field">${t('payment')}</label><label class="check"><input type="radio" name="pay" value="Card (demo)" checked> ${t('card')}</label><label class="check"><input type="radio" name="pay" value="COD"> ${t('cash')}</label>${summary()}<button class="btn full" type="submit">${t('confirm')}</button></form>`)}
+        function placeOrder(e) {e.preventDefault(); let items = cartItems(); if (!items.length) return; if (items.some(({p, q}) => q > p.s)) {toast(t('out')); return } let order = {id: 'WJ-' + Date.now().toString().slice(-7), customer: el('customerName').value, total: totals().total, payment: document.querySelector('input[name="pay"]:checked').value, status: 'Confirmed', items: items.map(({p, q}) => ({id: p.id, q}))}; orders.unshift(order); items.forEach(({p, q}) => p.s -= q); cart = {}; save('orders', orders); save('products', products); updateCounts(); renderProducts(); modal(t('success'), `<div class="center" style="padding:25px 0"><div style="font-size:48px;color:#154a39">✓</div><h3>${esc(order.id)}</h3><p>${t('successText')}</p><strong class="price">${money(order.total)}</strong><p class="demo-note" style="margin-top:20px">${t('testNote')}</p><button class="btn full" onclick="closeModal();home()">${t('continue')}</button></div>`)}
+        function openAdmin() {closeModal(); el('store').classList.add('hide'); el('admin').classList.add('show'); adminTab('products'); window.scrollTo({top: 0, behavior: 'smooth'})}
+        function adminTab(mode) {adminMode = mode; el('productsTab').className = 'tab ' + (mode === 'products' ? 'active' : ''); el('ordersTab').className = 'tab ' + (mode === 'orders' ? 'active' : ''); renderAdmin()}
+        function renderAdmin() {
+            let revenue = orders.filter(o => o.status !== 'Cancelled').reduce((a, o) => a + o.total, 0);
+            el('metrics').innerHTML = `<div class="metric"><span>Demo sales</span><strong>${money(revenue)}</strong></div><div class="metric"><span>Orders</span><strong>${orders.length}</strong></div><div class="metric"><span>Products</span><strong>${products.length}</strong></div>`;
+            if (adminMode === 'products') {el('adminTable').innerHTML = `<table><thead><tr><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Manage</th></tr></thead><tbody>${products.map(p => `<tr><td>${esc(p.n[0])}</td><td>${p.c}</td><td>${money(p.p)}</td><td>${p.s}</td><td><button onclick="editProduct(${p.id})">Edit</button></td></tr>`).join('')}</tbody></table>`}
+            else {el('adminTable').innerHTML = orders.length ? `<table><thead><tr><th>Order</th><th>Customer</th><th>Total</th><th>Payment</th><th>Status</th></tr></thead><tbody>${orders.map(o => `<tr><td>${esc(o.id)}</td><td>${esc(o.customer)}</td><td>${money(o.total)}</td><td>${esc(o.payment)}</td><td><select onchange="changeStatus('${o.id}',this.value)">${['Confirmed', 'Processing', 'Shipped', 'Delivered', 'Cancelled'].map(s => `<option ${o.status === s ? 'selected' : ''}>${s}</option>`).join('')}</select></td></tr>`).join('')}</tbody></table>` : `<p style="padding:25px">No demo orders yet. Place an order from the storefront to see it here.</p>`}
+        }
+        function changeStatus(id, s) {let o = orders.find(o => o.id === id); o.status = s; save('orders', orders); renderAdmin()}
+        function addProduct() {editProduct(null)}
+        function editProduct(id) {let p = products.find(x => x.id === id) || {n: ['', '', ''], c: 'Gifts', p: 0, s: 0}; modal(id ? 'Edit product' : 'Add product', `<form onsubmit="saveProduct(event,${id || 0})"><label class="field">English name<input id="editEn" required value="${esc(p.n[0])}"></label><label class="field">Arabic name<input id="editAr" required value="${esc(p.n[1])}"></label><label class="field">Georgian name<input id="editKa" required value="${esc(p.n[2])}"></label><label class="field">Category<select id="editCat">${cats.map(c => `<option ${p.c === c.c ? 'selected' : ''}>${c.c}</option>`).join('')}</select></label><label class="field">Price GEL<input id="editPrice" type="number" step=".01" min=".01" required value="${p.p}"></label><label class="field">Available stock<input id="editStock" type="number" min="0" required value="${p.s}"></label><button class="btn full">Save product</button></form>`)}
+        function saveProduct(e, id) {e.preventDefault(); let p = products.find(x => x.id === id), c = el('editCat').value; let values = {n: [el('editEn').value, el('editAr').value, el('editKa').value], c, p: Number(el('editPrice').value), s: Number(el('editStock').value)}; if (p) {Object.assign(p, values)} else {products.push({...values, id: Date.now(), a: cats.find(x => x.c === c).a, label: 'WUJHA'})} save('products', products); renderAdmin(); renderProducts(); closeModal(); toast('Product saved')}
+        render();
+    </script>
+</body>
+
+</html>
